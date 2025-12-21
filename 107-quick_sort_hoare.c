@@ -32,17 +32,20 @@ int hoare_partition(int *array, int low, int high, size_t size)
 	{
 		do {
 			i++;
-		} while (array[i] < pivot);
+		} while (i < high && array[i] < pivot);
 
 		do {
 			j--;
-		} while (array[j] > pivot);
+		} while (j > low && array[j] > pivot);
 
 		if (i >= j)
 			return (j);
 
-		swap_hoare(&array[i], &array[j]);
-		print_array(array, size);
+		if (i < j)
+		{
+			swap_hoare(&array[i], &array[j]);
+			print_array(array, size);
+		}
 	}
 }
 
