@@ -41,11 +41,8 @@ int hoare_partition(int *array, int low, int high, size_t size)
 		if (i >= j)
 			return (j);
 
-		if (i < j)
-		{
-			swap_hoare(&array[i], &array[j]);
-			print_array(array, size);
-		}
+		swap_hoare(&array[i], &array[j]);
+		print_array(array, size);
 	}
 }
 
