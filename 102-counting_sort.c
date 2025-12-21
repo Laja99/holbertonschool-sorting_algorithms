@@ -25,12 +25,12 @@ void counting_sort(int *array, size_t size)
 	for (i = 0; i < (int)size; i++)
 		count[array[i]]++;
 
+	for (i = 1; i <= max; i++)
+		count[i] += count[i - 1];
+
 	for (i = 0; i <= max; i++)
 		printf("%s%d", i ? ", " : "", count[i]);
 	printf("\n");
-
-	for (i = 1; i <= max; i++)
-		count[i] += count[i - 1];
 
 	output = malloc(size * sizeof(int));
 	if (!output)
